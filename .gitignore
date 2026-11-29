@@ -221,3 +221,28 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==========================================
+# NYC Equity Explorer - Project Specific
+# ==========================================
+
+# Environment variables and secrets
+.env.*
+!.env.example
+
+# SQLite databases and temporary files
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# macOS system files
+.DS_Store
+
+# VS Code local settings
+.vscode/
+
+# Local raw dataset
+/export.csv
