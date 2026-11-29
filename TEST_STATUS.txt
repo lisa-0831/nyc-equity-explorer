@@ -1,11 +1,10 @@
-TEAM 10 — Verification status (2026-11-28 local / 2026-11-29 UTC)
-PASS (user local): original integration suite 3/3; static response ResourceWarning fixed.
-PASS (user local): authorized direct CSV import HTTP 200; 24,325 input rows, 40 retained, 4 indicators, 2020–2021, zero invalid target rows, duplicate rows or conflicting rows excluded.
-PASS (user local): data snapshot survived full Flask stop/restart.
-PASS (user browser): SCHE 2020 approval chart and evidence assistant agreed on 31.703 percentage points; zero rows displayed and excluded from gap.
-PASS (user browser): evidence note submission, retrieval, changed text update, revision history and restart persistence (three revisions; latest content correct).
-PASS (authoring): deployment app Python syntax; embedded data and SQLite bootstrap behavior checked separately from Flask.
-PASS (user local): revised Flask integration suite 6/6 (2026-11-28), including clean-install bootstrap, disabled bootstrap, and preservation of existing snapshot and notes. The logged simulated upstream OSError was expected.
-PASS (user local): fresh temporary database, bootstrap enabled, no admin token; GET / and GET /api/data returned HTTP 200 on port 8001. Exact browser snapshot values not separately reported for this run; clean-install test passed.
-KNOWN LIMITATIONS (optional curator actions): official API refresh HTTP 502 traced to Python SSL certificate verification failure (unable to get local issuer certificate); macOS system certificate installer failed with permission denied. SSL repair deferred. Browser curator CSV import HTTP 403 remains unresolved. Direct authorized CSV import succeeded. Bundled historical snapshot does not depend on live API access.
-PENDING: actual course host routing, WSGI configuration, persistent storage, rate limiting, public deployment and Team 9 independent test.
+TEAM 10 — Product UI release verification (2026-11-29)
+PASS (user local, previous backend): original and bootstrap Flask integration tests, 6/6, including clean install, disabled bootstrap, preservation of notes and snapshots. Simulated upstream OSError was expected.
+PASS (user local, previous release): official CSV direct authenticated import (24,325 input rows, 40 retained, 4 indicators, 2020–2021; zero invalid target rows, duplicates and conflicts); restart persistence.
+PASS (user browser, previous release): SCHE 2020 chart and assistant both show 31.703 pp; two ambiguous zero values preserved in table and excluded from gap. Evidence note submitted, retrieved, revised and retrieved after server restart with three correct versions.
+PASS (authoring, this release): embedded browser rows verified against original CSV using the original cleaning function; SHA-256 equals backend bundled snapshot source hash. Python and JavaScript syntax checks.
+PASS (authoring, this release): Chromium DOM execution with mocked unavailable API: historical fallback, five SCHE 2020 rows, two zero flags, 31.703 pp, assistant, animation play/pause, year slider, reset, CSV content, comparison, slope charts, overview, disabled offline writes and rejection of cross-origin API base.
+PASS (authoring, this release): Chromium DOM execution with mocked connected API: Team 10 identity, note create/retrieve/update/history UI, edit-identity guard, curator multipart request and admin header. No real server persistence claimed for these mock tests.
+PASS (authoring, this release): 390px browser viewport no horizontal page overflow; no uncaught JavaScript errors in tested paths. Desktop explore/compare and about page rendered and inspected.
+PENDING: rerun six Flask tests against this release (identity assertion added); Flask cannot be installed in authoring environment. Actual HTTP navigation is blocked in authoring environment, so browser tests used DOM injection and mocked fetch, not a live course host. Public API prefix, API restart, persistence, rate limiting, live note operations and Team 9 testing remain unverified.
+KNOWN LIMITATIONS: prior live NYC Open Data refresh failed with SSL certificate verification; prior browser admin CSV import returned 403, direct authorized CSV import succeeded. Neither is required for read-only historical analysis. If the server does not serve HTML itself, fallback cannot repair hosting; if the API is unavailable, note writes remain disabled.

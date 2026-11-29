@@ -15,7 +15,10 @@ class BootstrapTests(unittest.TestCase):
         self.client = m.app.test_client()
 
     def test_clean_install(self):
+        health = self.client.get('/api/health').get_json()
+        self.assertEqual((health['team'], health['app']), ('10', 'nyc-equity-explorer'))
         data = self.client.get('/api/data').get_json()
+        self.assertEqual((data['team'], data['app']), ('10', 'nyc-equity-explorer'))
         self.assertEqual(len(data['rows']), 40)
         self.assertEqual({r['indicator_id'] for r in data['rows']}, {'172','173','174','175'})
         self.assertEqual({r['period'] for r in data['rows']}, {'2020','2021'})

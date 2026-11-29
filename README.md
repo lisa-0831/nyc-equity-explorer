@@ -1,30 +1,39 @@
-# Team 10 — NYC Equity Explorer
+# NYCequity — NYC Equity Explorer | Team 10
 
-An educational dashboard for NYC property tax relief equity. The verified historical EquityNYC CSV (dataset 8ek7-jxw6) has 24,325 source rows; 40 selected observations cover SCHE/DHE applications and published approval percentages (IDs 172–175, five income quintiles, 2020–2021). No geographic comparison is supported by this snapshot. Findings are descriptive, not causal. See `about.html`, `research_evidence.csv`, and the executive summary slides.
+AI for Urban Data · Fairness. An interactive, independent academic product investigating historical NYC property tax relief application and approval patterns for SCHE and DHE. The supplied official EquityNYC CSV (NYC Open Data 8ek7-jxw6) contained 24,325 rows; 40 verified observations cover indicators 172–175, five income quintiles, and calendar years 2020–2021. No geographic comparison or causal inference is supported. The original CSV export is excluded from Git; `research_evidence.csv` contains the 40 selected public aggregate rows.
 
-**Status:** Real-data analysis and local core data lifecycle verified; six integration tests passed on November 28, 2026. Course-host deployment and Team 9 independent testing are pending.
+## Explore the product
+
+- **Explore** (default): program, measure, year and income highlight controls; fixed 0–100% approval scale, animated bars, two-year playback, evidence table and CSV export. Two actual annual snapshots only; animations do not create new data points.
+- **Overview**: key findings and context. **Compare & trends**: shared-scale SCHE/DHE bars, two-year slope charts and application count changes. **Evidence notes**: submit, retrieve, revise, and inspect revision history against the actual server. **About the data**: methodology, prompt specification and infrastructure. **Data settings**: source provenance, backend connection and optional curator actions.
+- The single-file `index.html` contains the same 40 source observations and stable IDs as the Python bootstrap. It renders without a network/CDN or working API. On startup it probes same-origin candidate API prefixes; only an endpoint returning Team 10's identity (`team: "10", app: "nyc-equity-explorer"`) from health and data is accepted. Offline mode is explicitly read-only: no note saves, no fake success and no curator actions. Browser playback and data export continue to work. No credentials are sent during discovery. This is a historical snapshot, not real-time data.
 
 ## Local setup
 
-Python 3.10+ (local tests reported on 3.12). From the repository root:
+Python 3.10+ and Flask; use the existing virtual environment if already installed.
 
 ```sh
-python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python app.py
 ```
 
-Open http://127.0.0.1:8000/. A new empty database initializes from the 40 bundled historical records; existing snapshots and notes are preserved. The source timestamp is the original CSV import time, not the latest startup time. Set `EQUITY_DB` to an absolute writable database path if needed. No admin token is needed for reading the snapshot or submitting evidence notes. Keep record edit tokens private.
+Open http://127.0.0.1:8000/. A fresh empty SQLite database is initialized with the bundled 40 observations. Existing snapshots, notes and revision history are preserved. Set `EQUITY_DB` to an absolute writable database path if needed. The source timestamp is the original CSV import, not startup time. No admin token is needed for reading or public evidence notes. Keep edit tokens private. Never store secrets or personal data in evidence notes.
 
-For curator refresh/import only, generate a secret in the same shell before starting Flask: `export EQUITY_ADMIN_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"`. Never commit secrets. Copy to the browser only when necessary. On macOS, `printf '%s' "$EQUITY_ADMIN_TOKEN" | pbcopy` copies it without printing it; copying another command afterward overwrites the clipboard. The optional official API refresh returned HTTP 502 locally because Python could not verify the HTTPS certificate chain. The macOS system certificate installer failed for lack of write permission; the SSL issue has not been fixed. Browser curator CSV import returned HTTP 403 (cause not confirmed), while authorized direct Python test-client CSV import succeeded. The bundled historical data allows the dashboard to run without these optional curator actions. The new backend logs refresh exceptions server-side. If needed, export official CSV from https://data.cityofnewyork.us/d/8ek7-jxw6. The frozen dataset is not refreshed automatically.
+Optional curator actions use a secret configured on the server (`EQUITY_ADMIN_TOKEN`). Local API refresh previously failed with Python SSL certificate verification; the macOS certificate installer lacked permission. Browser CSV import previously returned 403 while direct authorized Python import succeeded. These optional actions are not required to use the verified historical snapshot. Do not disable TLS verification or hardcode tokens. The new browser implementation was checked with mocked API responses and headers; live curator authentication remains unverified.
 
-## Testing
+## Verification
 
-Run `EQUITY_BOOTSTRAP=0 python -m unittest -v test_app test_bootstrap`. All six integration tests passed locally; the logged simulated upstream OSError was expected. The legacy synthetic tests expect an empty database; the new tests explicitly enable bootstrap in an isolated temporary database. Neither should use the real local database. Check `TEST_STATUS.txt` for the distinction between previously verified tests and pending deployment checks.
+```sh
+EQUITY_BOOTSTRAP=0 python -m unittest -v test_app test_bootstrap
+```
 
-## Course deployment
+The previous backend passed all six tests on the user's Mac on November 28, 2026; the expected simulated upstream OSError was logged. The revised backend adds a route identity and `/index.html` alias only, leaving data and note storage logic unchanged. `test_bootstrap.py` now asserts the identity response as well. Rerun the six tests locally before committing. See `TEST_STATUS.txt` for the distinction between prior real backend tests and this release's browser tests with mocked responses.
 
-Portal: https://aiforurbandata.com/final/submission/ — Team 10. Upload `index.html`, `about.html`, `app.py` only. Slides are separate. Before replacing existing uploads, save the previous versions. Confirm staff host's WSGI entry point (`app:app` if supported), actual API prefix, Flask availability, HTTPS, persistent writable database path, and public-write rate limits. The frontend defaults to `/api` and accepts a configurable API base; do not assume the professor's host uses `/api` for Team 10. Set a private `EQUITY_ADMIN_TOKEN` on the server only if curator actions are needed. Do not use Flask's development server in production. Do not upload or commit the local database, raw export, virtual environment or secrets. The bundled historical snapshot is sufficient for initial data display if routing and storage are correct. Verify the public app and restart persistence; obtain independent Team 9 testing and confirm the two live presenters. Course deployment is not yet verified.
+## Course submission
 
-The evidence assistant is deterministic, not an LLM agent. Confirm the team's Analysis/Agentic designation and any model requirement with course staff. If the source snapshot changes, revise static findings and slides accordingly.
+Upload **all three** updated files to https://aiforurbandata.com/final/submission/ (Team 10): `index.html`, `about.html`, `app.py`. Preserve previous uploads. `Team10_Executive_Summary.pptx` is a separate deliverable; existing research findings remain valid. Do not upload or commit the original raw export, local SQLite DB, virtual environment, or secrets.
+
+Check https://aiforurbandata.com/final/10/ and https://aiforurbandata.com/final/10/index.html after upload. Hard refresh. If HTML is actually served, the historical dashboard renders immediately even when the backend is unavailable. If the server returns an empty response or 404, course staff must resolve hosting/upload routing. If the dashboard shows "Saved snapshot · server unavailable", ask staff for the Team 10 API prefix and restart status, then enter the confirmed same-origin path under Data settings. Candidate paths are not verified hosting contracts. Course host must run the Flask application (e.g. WSGI `app:app` if supported), provide writable persistent SQLite storage and HTTPS, and apply public-write rate limits. A private server token is only needed for optional curator actions. Do not use Flask development server as a production service.
+
+Before final acceptance, verify connected server note creation/retrieval/update/history and persistence, obtain Team 9 independent testing, and confirm the two presenters. The evidence assistant is deterministic, not a generative agent; confirm the team's Analysis/Agentic designation and any model requirement. Public deployment has not been verified. If the dataset changes, reconcile the fixed historical scope and presentation findings with the revised source.

@@ -109,17 +109,18 @@ def fail(msg,status=400): return jsonify(error=msg),status
 def headers(resp):
     resp.headers['X-Content-Type-Options']='nosniff'; resp.headers['Cache-Control']='no-store'; return resp
 @app.get('/')
+@app.get('/index.html')
 def index(): return send_from_directory(ROOT,'index.html')
 @app.get('/about.html')
 def about(): return send_from_directory(ROOT,'about.html')
 @app.get('/api/health')
-def health(): return jsonify(ok=True)
+def health(): return jsonify(ok=True,team='10',app='nyc-equity-explorer')
 @app.get('/api/data')
 def data():
     with db() as c:
         m=c.execute("SELECT value FROM metadata WHERE key='snapshot'").fetchone()
         rows=[json.loads(r['payload']) for r in c.execute('SELECT payload FROM observations')]
-    return jsonify(rows=rows, snapshot=json.loads(m[0]) if m else None)
+    return jsonify(team='10',app='nyc-equity-explorer',rows=rows, snapshot=json.loads(m[0]) if m else None)
 @app.post('/api/refresh')
 def refresh():
     if not admin(): return fail('Administrator token required',403)
