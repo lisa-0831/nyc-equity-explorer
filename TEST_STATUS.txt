@@ -1,3 +1,12 @@
+TEAM 10 — Visual edition verification (2026-11-30)
+PASS: Exact 40 embedded records matched all 40 target rows in the supplied 24,325-row official CSV across all 11 source fields. Existing evidence CSV and app.py byte-identical to previous complete ZIP.
+PASS: JavaScript syntax (Node) and Python syntax compilation.
+PASS: Chromium DOM execution (offline): 10 atlas cells, four ambiguous approval zeros, 31.703 pp, cell selection, chart-to-note draft, offline write controls disabled, Play/Pause, actual-year slider, shared count scale, assistant, selected CSV export, six approval change bars (three negative), overview/compare routes and About links. No page errors in tested flows.
+PASS: Chromium DOM execution (mock connected API): Team 10 identity, chart-to-note submission sends exact underlying DHE 2020 Q2 observation ID and consumes mock receipt. No real server writes or persistence claimed for mock test.
+PASS: 390px viewport no page-level horizontal overflow; desktop Explore and Compare and mobile Explore rendered and visually inspected.
+LIMITATIONS: Browser tests used DOM injection because HTTP navigation is blocked in this environment. Flask is not installed here; prior local six-test pass applies to earlier tested backend; current app.py is unchanged from the previous complete ZIP. Rerun Flask tests locally if desired. Course staff reportedly fixed the original empty HTML upload problem and user reports page renders; this new release has not been uploaded or tested against the course host. Public backend routing, persistent note writes, optional live refresh/admin import, Team 9 testing remain unverified.
+
+--- Previous verification history (retained for provenance) ---
 TEAM 10 — Product UI release verification (2026-11-29)
 PASS (user local, previous backend): original and bootstrap Flask integration tests, 6/6, including clean install, disabled bootstrap, preservation of notes and snapshots. Simulated upstream OSError was expected.
 PASS (user local, previous release): official CSV direct authenticated import (24,325 input rows, 40 retained, 4 indicators, 2020–2021; zero invalid target rows, duplicates and conflicts); restart persistence.
@@ -8,3 +17,8 @@ PASS (authoring, this release): Chromium DOM execution with mocked connected API
 PASS (authoring, this release): 390px browser viewport no horizontal page overflow; no uncaught JavaScript errors in tested paths. Desktop explore/compare and about page rendered and inspected.
 PENDING: rerun six Flask tests against this release (identity assertion added); Flask cannot be installed in authoring environment. Actual HTTP navigation is blocked in authoring environment, so browser tests used DOM injection and mocked fetch, not a live course host. Public API prefix, API restart, persistence, rate limiting, live note operations and Team 9 testing remain unverified.
 KNOWN LIMITATIONS: prior live NYC Open Data refresh failed with SSL certificate verification; prior browser admin CSV import returned 403, direct authorized CSV import succeeded. Neither is required for read-only historical analysis. If the server does not serve HTML itself, fallback cannot repair hosting; if the API is unavailable, note writes remain disabled.
+
+Decade extension (2026-11-30): 120 report rows; 10 years × 6 areas × 2 programs; all published borough counts reconcile to citywide totals, nominal values reconcile within rounding (0.3 million). Each row has a Table 3 PDF-page URL. New frontend and Python syntax checks and Chromium interaction results documented separately below. Live Flask tests and course deployment require verification.
+
+PASS (decade edition): Python compilation, JavaScript syntax, Chromium DOM execution using set_content: year selection, borough selection, program and measure toggles, clickable chart, play/pause, 10-row CSV export, legacy tabs, offline write disable, mobile 390px without page overflow, no page errors in exercised flows.
+PENDING (decade edition): real Flask regression suite including two new history tests, connected history-note lifecycle, and course-host verification. DOF series is read-only embedded data; notes use SQLite.
