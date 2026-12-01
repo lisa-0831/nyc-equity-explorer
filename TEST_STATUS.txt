@@ -1,3 +1,18 @@
+TEAM 10 — NYC Transit redesign verification (2026-12-01; commit 6595b5a)
+Scope: index.html and about.html only. app.py, tests, CSVs and both embedded data blocks are unchanged (data blocks byte-identical to the previous commit).
+PASS (user's Mac, Python 3.12.1, Flask 3.1.3): EQUITY_BOOTSTRAP=0 python -m unittest test_app test_bootstrap test_history — 8/8. Without EQUITY_BOOTSTRAP=0, test_lifecycle fails because the bootstrap loads the 40 observations; this is expected.
+PASS (Chrome via puppeteer-core, live local Flask on a scratch database, plus a static server for offline mode): 37/37 end-to-end checks, no page errors.
+  Explore: backend identity accepted; all 240 map values match dof_exemptions_2016_2025.csv; darker fill always means a larger value; map, keyboard and dropdown selection; source link equals the CSV report page; selection outline; arrow keys step years; playback; DOF CSV export; keyboard focus not hidden under the sticky header.
+  Notes (real server): drafts from the map and the income grid; submit, retrieve, update and revision history.
+  Income & Equity: applications chart; 26.50 pp DHE 2021 annotation; Q4/Q5 marked unknown; diverging changes +4.80 / +2.10 / +3.63 / −7.38 / −2.32 / −5.21 pp; tab keyboard navigation; grid inspector; evidence assistant; two-year playback.
+  Routing: #/history and #/overview open Explore; #/compare opens the approval tab; Data settings reachable from the footer.
+  Offline: map renders; notes read-only with submit disabled. No purple in computed styles.
+PASS: desktop (1440), tablet (820) and mobile (390) screenshots of every page reviewed; no console errors, no horizontal page overflow. Text contrast ≥5.2:1, chart graphics ≥3.8:1.
+PASS: content audit against the previous commit. All research findings, caveats, figures, data-processing rules, endpoints, deployment notes and external links are still present (some reworded or moved to About). Removed only duplicated summary tiles, slope charts, decorative labels and controls replaced by the new tabs.
+COURSE HOST CHECK (2026-12-01): https://aiforurbandata.com/final/10/ and about.html return 200 but serve the previous version. https://aiforurbandata.com/10/api/health returns 502 Bad Gateway (Teams 09 and 11 answer at /09/api/health and /11/api/health). Front end now probes /10/api first; rerun after upload: 37/37 end-to-end checks still pass.
+PENDING: upload to and verification on the course host (HTML serving, API prefix, persistent note writes); Team 9 independent testing; Team10_Executive_Summary.pptx still shows the previous interface. Fonts load from Google Fonts (system fallbacks otherwise). Optional live refresh and browser curator import remain unverified.
+
+--- Previous verification history (retained for provenance) ---
 TEAM 10 — Visual edition verification (2026-11-30)
 PASS: Exact 40 embedded records matched all 40 target rows in the supplied 24,325-row official CSV across all 11 source fields. Existing evidence CSV and app.py byte-identical to previous complete ZIP.
 PASS: JavaScript syntax (Node) and Python syntax compilation.
@@ -6,7 +21,6 @@ PASS: Chromium DOM execution (mock connected API): Team 10 identity, chart-to-no
 PASS: 390px viewport no page-level horizontal overflow; desktop Explore and Compare and mobile Explore rendered and visually inspected.
 LIMITATIONS: Browser tests used DOM injection because HTTP navigation is blocked in this environment. Flask is not installed here; prior local six-test pass applies to earlier tested backend; current app.py is unchanged from the previous complete ZIP. Rerun Flask tests locally if desired. Course staff reportedly fixed the original empty HTML upload problem and user reports page renders; this new release has not been uploaded or tested against the course host. Public backend routing, persistent note writes, optional live refresh/admin import, Team 9 testing remain unverified.
 
---- Previous verification history (retained for provenance) ---
 TEAM 10 — Product UI release verification (2026-11-29)
 PASS (user local, previous backend): original and bootstrap Flask integration tests, 6/6, including clean install, disabled bootstrap, preservation of notes and snapshots. Simulated upstream OSError was expected.
 PASS (user local, previous release): official CSV direct authenticated import (24,325 input rows, 40 retained, 4 indicators, 2020–2021; zero invalid target rows, duplicates and conflicts); restart persistence.
